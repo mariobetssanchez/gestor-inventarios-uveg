@@ -1,0 +1,735 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap');
+
+/* Configuración general */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    /* Suaviza el desplazamiento entre las secciones de la página */
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Raleway', sans-serif;
+    background-color: #f5f6fa;
+    color: #333;
+}
+
+/* Contenedor principal del dashboard */
+.dashboard__container {
+    display: flex; /* Organiza el sidebar y el contenido principal horizontalmente */
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+
+}
+
+/* Barra lateral */
+.dashboard__sidebar {
+    width: 240px;
+    height: 100%;
+    flex-shrink: 0;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    overflow-y: auto;
+}
+
+/* Identidad del sistema */
+.dashboard__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.dashboard__logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    color: #3498db;
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.dashboard__name {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Navegación principal*/
+.dashboard__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dashboard__nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 7px;
+    color: #d1d5db;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dashboard__nav-link i {
+    font-size: 20px;
+}
+
+.dashboard__nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+/* Modificador BEM para el enlace activo */
+.dashboard__nav-link--active {
+    background-color: #2563eb;
+    color: #fff;
+}
+
+/* Información del usuario */
+.dashboard__user {
+    margin-top: auto; /* Empuja la sección del usuario hacia abajo */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #374151;
+}
+
+.dashboard__user-icon {
+    font-size: 35px;
+}
+
+.dashboard__user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard__user-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dashboard__user-role {
+    margin-top: 3px;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+/* Cierre de sesión */
+.dashboard__logout {
+     margin-top: 16px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    border-radius: 7px;
+    background-color: transparent;
+    color: #d1d5db;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dashboard__logout:hover {
+    background-color: #374151;
+    color: #fff;
+}
+
+/* Contenido principal */
+.dashboard__main {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: 22px 55px;
+    overflow-y: auto;
+    background-color: #f8fafc;
+}
+
+/* Espacio al navegar entre las secciones del dashboard */
+.dashboard__summary,
+.dashboard__alerts,
+.dashboard__catalog {
+    scroll-margin-top: 24px;
+}
+
+/* Encabezado del dashboard */
+.dashboard__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 15px;
+}
+
+/* Texto secundario utilizado en varias secciones */
+.dashboard__subtitle {
+    margin: 0 0 7px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dashboard__title {
+    margin: 0;
+    color: #1f2937;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.dashboard__date {
+    margin: 5px 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.dashboard__welcome {
+    margin: 8px 0;
+    color: #6b7280;
+    font-size: 15px;
+}
+
+/* Botón para registrar un nuevo producto */
+.dashboard__new-product {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    margin-top: 26px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0 2s ease;
+}
+
+.dashboard__new-product i {
+    font-size: 20px;
+}
+
+.dashboard__new-product:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+}
+
+/* Resumen del inventario */
+.dashboard__summary {
+    margin-bottom: 32px;
+}
+
+.dashboard__section-title {
+    margin: 0 0 16px;
+    color: #1f2937;
+    font-size: 18px;
+}
+
+/* Contenedor de tarjetas */
+.dashboard__cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* Tarjeta individual */
+.dashboard__card {
+    padding: 25px;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); /* Agraga una sombra suave a las tarjetas */
+}
+
+.dashboard__card-label {
+    display: block;
+    margin-bottom: 12px;
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.dashboard__card-value {
+    display: block;
+    color: #1f2937;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* Productos con bajo stock */
+.dashboard__alerts {
+    margin-bottom: 32px;
+    padding: 24px;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); /* Agrega una sombra suave */
+}
+
+/* Encabezado de la sección de alertas */
+.dashboard__section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/* Contador de productos con bajo stock */
+.dashboard__alert-count {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background-color: #fef2f2;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 18px;
+}
+
+/* Contenedor donde JavaScript mostrará las alertas */
+.dashboard__alert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Mensaje mostrado cuando no existen alertas */
+.dashboard__empty-message {
+    margin: 0;
+    padding: 18px;
+    border: 1px dashed #d1d5db; /* dashed: significa border discontinuo */
+    border-radius: 8px;
+    color: #6b7280;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Catálogo y listado de productos */
+.dashboard__catalog {
+    padding: 24px;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Herramientas de búsqueda y filtrado */
+.dashboard__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/* Buscador */
+.dashboard__search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background-color: #f9fafb;
+}
+/* Pseudoclase: resalta el borde cuando el buscador tiene el foco */
+.dashboard__search:focus-within {
+    border-color: #3498db; 
+}
+
+.dashboard__search i {
+    flex-shrink: 0; /* Evita que el icono se encoja */
+    color: #6b7280;
+    font-size: 20px;
+}
+
+.dashboard__search-input {
+    width: 100%;
+    padding: 11px 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: #333;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* Pseudoelemento: cambia el color del texto del placeholder */
+.dashboard__search-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Filtro por categoria */
+.dashboard__filter {
+    min-width: 190px;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    outline: none;
+    background-color: #fff;
+    color: #333;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.dashboard__filter:focus {
+    border-color: #3498db;
+}
+
+/* Listado de productos */
+.dashboard__product-list {
+    width: 100%;
+    overflow-x: auto; 
+}
+
+/* Tabla */
+.dashboard__table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.dashboard__table-head {
+    background-color: #f9fafb;
+}
+
+.dashboard__table th,
+.dashboard__table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    font-size: 14px;
+}
+
+.dashboard__table th {
+    color: #4b5563;
+    font-weight: 700;
+}
+
+.dashboard__table td {
+    color: #374151;
+}
+
+/* Efectos visuales sobre cada producto */
+.dashboard__table-body tr:hover {
+    background-color: #f9fafb;
+}
+
+/* Botones del menú responsive */
+/* Ocultos en escritorio */
+.dashboard__menu-button,
+.dashboard__menu-close {
+    display: none; 
+}
+
+/* Modal de productos */
+/* Ventana modal para registrar productos */
+.product-modal {
+    width: min(90%, 560px);
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background-color: #fff;
+    color: #1f2937;
+}
+
+/* Fondo oscuro que aparece detrás del modal */
+.product-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+/* Formulario principal del modal */
+.product-modal__form {
+    padding: 24px;
+}
+
+/* Encabezado del formulario */
+.product-modal__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.product-modal__subtitle {
+    margin: 0 0 4px;
+    color: #6b7280;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.product-modal__title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Botón para cerrar el modal */
+.product-modal__close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 7px;
+    background-color: transparent;
+    color: #4b5563;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.product-modal__close:hover {
+    background-color: #f3f4f6;
+}
+
+/* Grupo de campos del producto */
+.product-modal__fields {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.product-modal__legend {
+    margin-bottom: 16px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Contenedor de cada label e input */
+.product-modal__field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.product-modal__label {
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.product-modal__input {
+    width: 100%;
+    padding: 11px 12px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* Resalta el campo que tiene el foco */
+.product-modal__input:focus {
+    border-color: #3498db;
+}
+
+.product-modal__input::placeholder {
+    color: #9ca3af;
+}
+
+/* Botones inferiores del formulario */
+.product-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.product-modal__button {
+    padding: 10px 16px;
+
+    border: none;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* Variante secundaria: cancelar */
+.product-modal__button--secondary {
+    background-color: #f3f4f6;
+    color: #374151;
+}
+
+.product-modal__button--secondary:hover {
+    background-color: #e5e7eb;
+}
+
+/* Variante principal: guardar producto */
+.product-modal__button--primary {
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    color: #fff;
+}
+
+.product-modal__button--primary:hover {
+    /* para que no exista un cambio de color brusco al pasar el cursor */
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.20);
+}
+
+/* Diseño Responsive */
+/* pantallas medianas */
+@media (max-width: 1024px) {
+    /* Las tarjeta pasan de cuatro a dos columnas */
+    .dashboard__cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablets y pantallas pequeñas */
+@media (max-width: 768px) {
+    /* La Barra lateral se oculta fuera de la pantalla */
+    .dashboard__sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        width: 260px;
+        height: 100vh;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    /* Modificador BEM que muestra la barra lateral cuando javascript agrega la clase*/
+    .dashboard__sidebar--open {
+        transform: translateX(0);
+    }
+
+    /* Muestra el botón hamburguesa */
+    .dashboard__menu-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* Tamaño del botón */
+        width: 30px;
+        height: 30px;
+        margin-bottom: 10px;
+
+        border: none;
+        border-radius: 7px;
+        background-color: #fff;
+        color: #1f2937;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    /* Bortón para cerrar la barra lateral */
+    .dashboard__menu-close {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        top: 18px;
+        right: 16px;
+        width: 30px;
+        height: 30px;
+        border: none;
+        background-color: transparent;
+        color: #fff;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    /* La navegación vuelve a ser vertical dentro del menú */
+    .dashboard__nav {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    /* Los enlaces pueden repartirse el espacio disponible */
+    .dashboard__nav-link {
+        
+        justify-content: flex-start;
+        min-width: 0;
+    }
+
+    /* El usuario ya no puede ser empujado al final de la pantalla */
+    .dashboard__user {
+        margin-top: auto;
+    }
+
+    /* El encabezado puede reorganizar sus elementos */
+    .dashboard__main {
+        padding: 24px;
+        /* align-items: center; */
+    }
+
+    /* Buscador y filtro pueden ocupar mejor el espacio disponible */
+    .dashboard__toolbar {
+        flex-wrap: wrap;
+    }
+
+    .dashboard__filter {
+        flex: 1;
+    }
+
+} 
+
+/* Celulares */
+@media (max-width: 600px) {
+    /* El encabezado pasa a una sola columna */
+    .dashboard__header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* El botón ocupa todo el ancho disponible */
+    .dashboard__new-product {
+        justify-content: center;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    /* Las tarjetas pasan a una columna */
+    .dashboard__cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* El buscador y el filtro quedan uno debajo del otro */
+    .dashboard__toolbar{
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard__filter {
+        width: 100%;
+    }
+
+    /* Encabezado de alertas en una sola columna */
+    .dashboard__section-header {
+        flex-direction: column;
+    }
+
+    /* Reduce espacios para aprovechar pantallas pequeñas */
+    .dashboard__main {
+        padding: 18px;
+    }
+
+    .dashboard__sidebar {
+        padding: 20px 16px;
+    }
+}

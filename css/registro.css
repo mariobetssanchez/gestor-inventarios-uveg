@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap');
+
+/* configuración global */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Raleway', sans-serif;
+    color: #1f2937;
+}
+
+/* contenedor principal */
+.register__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh; /*permite utilizar la altura visible del navegador móvil de forma más precisa  */
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+    padding: 24px 16px;
+}
+
+/* formulario de registro */
+.register__form {
+    width: 100%;
+    height: auto;
+    max-width: 430px;
+    padding: 36px;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    box-shadow: 0px 20px 45px rgba(15, 23, 42, 0.18);
+}
+
+/* título del formulario */
+.register__title {
+    text-align: center;
+    color: #111827;
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 0 28px;
+}
+
+/* campos del formulario */
+.register__field {
+    margin-bottom: 18px;
+}
+
+/* etiquetas de los campos */
+.register__label {
+    display:block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #334155;
+    font-size: 14px;
+}
+
+/* Contenedor del input y su icono */
+.register__control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    background-color: #f8fafc;
+    border: 1px solid #dbe2ea;
+    border-radius: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* Resaltar el campo seleccionado */
+.register__control:focus-within {
+    border-color: #2563eb;
+    background-color: #fff;
+    /* box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10); */
+}
+
+/* estilos de los input */
+.register__input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px 0;
+    min-width: 0; /* Evita que el input se desborde del contenedor */
+    font-family: inherit;
+    font-size: 16px;
+    background-color: transparent;
+    color: #111827;
+}
+
+/*placeholder del input */
+.register__input::placeholder {
+    color: #94a3b8;
+
+}
+
+/* Iconos de los campos*/
+.register__icon {
+    font-size: 20px;
+    color: #64748b;
+    flex-shrink: 0; /* Evita que el icono se reduzca de tamaño */  
+}
+
+/* Botón de registro */
+.register__button {
+    width: 100%;
+    padding: 14px 18px;
+    margin-top: 8px;
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-family: inherit; /* Mantener la fuente consistente */
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}   
+
+/* Efecto al pasar el mouse */
+.register__button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+}
+
+/* Accesibilidad al navegar con teclado */
+.register__button:focus-visible,
+.register__link a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* Enlace de inicio de sesión */
+.register__link {
+    text-align: center;
+    margin: 20px 0 0;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.register__link a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;  
+}
+
+.register__link a:hover {
+    text-decoration: underline;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 680px) {
+
+    .register__container {
+        padding: 16px;
+    }
+
+    .register__form {
+        max-width: 430px;
+        padding: 24px 20px;
+        border-radius: 16px;
+    }
+
+    .register__title {
+        font-size: 1.7rem;
+        margin-bottom: 20px;
+    }
+
+    .register__field {
+        margin-bottom: 14px;
+    }
+
+    .register__label {
+        margin-bottom: 6px;
+    }
+
+    .register__control {
+        padding: 6px 12px;
+    }
+
+    .register__button {
+        margin-top: 4px;
+    }
+
+    .register__link {
+        margin-top: 16px;
+    }
+}
+
+/* Ajustes para pantallas de poca altura */
+@media (max-height: 700px) {
+
+    .register__container {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .register__form {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .register__title {
+        margin-bottom: 16px;
+    }
+
+    .register__field {
+        margin-bottom: 12px;
+    }
+}
+/* TODO: Incorporar mejoras visuales adicionales en una versión futura del sistema. */
